@@ -24,5 +24,39 @@ services:
         max-size: "10m"
         max-file: "3"
 
+  # 云电脑/云手机保活面板（整合自 coultop/cloud-dashboard，MIT，见 cloud/ 与 docs/CLOUD_DASHBOARD.md）
+  # 默认不启动：docker compose --profile cloud up -d
+  # 安全：只绑回环、只发布网关 8555（子面板 8566/8577 不发布）、面板密码与导出口令必填随机值。
+  cloud-dashboard:
+    profiles: ["cloud"]
+    build:
+      context: ./cloud
+      dockerfile: Dockerfile
+    image: cmcc-workspace-cloud:local
+    restart: unless-stopped
+    init: true
+    environment:
+      TZ: Asia/Shanghai
+      DATA_ROOT: /data
+      CLOUD_PANEL_PASSWORD: ${CLOUD_PANEL_PASSWORD:?请先运行 ./cloud-setup.sh 生成 .env 随机口令}
+      EXPORT_PASS: ${EXPORT_PASS:?请先运行 ./cloud-setup.sh 生成 .env 随机口令}
+      LOCAL_NOAUTH: "${LOCAL_NOAUTH:-0}"
+      TARIFF_SYNC_HOURS: "${TARIFF_SYNC_HOURS:-0}"
+    ports:
+      - "127.0.0.1:${CLOUD_PANEL_PORT:-8555}:8555"
+    volumes:
+      - cloud-data:/data
+    mem_limit: 1024m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
 volumes:
   lingxi-data:
+  cloud-data:

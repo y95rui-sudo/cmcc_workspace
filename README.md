@@ -199,3 +199,15 @@ npm test
 ```
 
 不同版本的实测范围见发行说明。使用模拟响应的回归测试可验证页面和流程处理，线上活动结果仍以运营商实际回执为准。
+
+## 云电脑 / 云手机保活面板（可选子模块）
+
+`cloud/` 整合了 [coultop/cloud-dashboard](https://github.com/coultop/cloud-dashboard)（MIT）：天翼云电脑、移动云电脑、移动云手机统一保活面板，独立容器与数据卷，默认不启动。整合版修复了上游审计风险：登录二维码本地生成、默认密码登录墙、导出口令随机必填、PushPlus 改 HTTPS、仅回环发布网关端口。
+
+```bash
+./cloud-setup.sh
+docker compose --profile cloud up -d --build
+# http://127.0.0.1:8555
+```
+
+详见 [云面板说明](docs/CLOUD_DASHBOARD.md)。

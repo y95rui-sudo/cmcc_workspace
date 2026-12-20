@@ -19,3 +19,6 @@ The Android build uses Chaquopy (MIT), OkHttp and Okio (Apache-2.0), Kotlin stan
 - OkHttp: https://github.com/square/okhttp/blob/master/LICENSE.txt
 - HTTPX: https://github.com/encode/httpx/blob/master/LICENSE.md
 - OpenCV (Apache-2.0): https://github.com/opencv/opencv/blob/4.12.0/LICENSE. Android uses the packaged native image primitives from Python; Windows includes opencv-python and NumPy with their distribution licenses.
+
+- cloud-dashboard (MIT): 云电脑/云手机保活面板子模块位于 `cloud/`，整合自 https://github.com/coultop/cloud-dashboard ，许可证全文见 `cloud/LICENSE`。整合版做了安全修复（本地二维码、默认登录墙、口令必填、PushPlus 改 HTTPS、仅回环发布），见 `docs/CLOUD_DASHBOARD.md`。
+- QR Code Generator for JavaScript (MIT, Kazuhiko Arase): `cloud/ctyun-dashboard/app/static/qrcode.js`，文件头保留许可证声明。
