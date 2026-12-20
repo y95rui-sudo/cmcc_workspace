@@ -1,0 +1,6 @@
+{
+  "name": "cloud-dashboard-integrated",
+  "private": true,
+  "type": "commonjs",
+  "description": "云电脑/云手机保活面板子模块（整合自 coultop/cloud-dashboard, MIT）"
+}
